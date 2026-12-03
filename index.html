@@ -434,6 +434,46 @@
       .stats { grid-template-columns: repeat(2, 1fr); gap: 18px 10px; }
       .footer { flex-direction: column; align-items: center; text-align: center; }
       h1 { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+
+      /* Expertises : grille régulière en 2 colonnes */
+      .tags {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .tag {
+        display: grid;
+        place-items: center;
+        min-height: 46px;
+        padding: 8px 6px;
+        font-size: .72rem;
+        line-height: 1.3;
+        text-align: center;
+      }
+      .tag:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+      /* Liens : WhatsApp pleine largeur, puis email et site côte à côte */
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .actions .btn.gold {
+        grid-column: 1 / -1;
+        justify-content: center;
+        width: 100%;
+      }
+      .actions .btn.ghost {
+        justify-content: center;
+        padding: 12px 8px;
+        font-size: .78rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .actions { grid-template-columns: 1fr; }
+      .actions .btn.gold { grid-column: auto; }
+      .tag { font-size: .68rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
